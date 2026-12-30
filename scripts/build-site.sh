@@ -16,16 +16,17 @@ if [ -z "${SITE_NO_VIPS:-}" ] && ! command -v vips >/dev/null 2>&1; then
 	echo "error: vips (libvips-tools) is missing, cannot make the WebP shots" >&2
 	exit 1
 fi
+shots=docs/screenshots/0.1.61
 for s in main stream profile plugins light; do
 	if [ -n "${SITE_NO_VIPS:-}" ]; then
-		cp "docs/screenshots/$s.png" "_site/shots/$s.webp"
-		cp "docs/screenshots/$s.png" "_site/shots/$s-960.webp"
+		cp "$shots/$s.png" "_site/shots/$s.webp"
+		cp "$shots/$s.png" "_site/shots/$s-960.webp"
 	else
-		vips copy "docs/screenshots/$s.png" "_site/shots/$s.webp[Q=80,effort=6,keep=none]"
-		vips thumbnail "docs/screenshots/$s.png" "_site/shots/$s-960.webp[Q=80,effort=6,keep=none]" 960
+		vips copy "$shots/$s.png" "_site/shots/$s.webp[Q=80,effort=6,keep=none]"
+		vips thumbnail "$shots/$s.png" "_site/shots/$s-960.webp[Q=80,effort=6,keep=none]" 960
 	fi
 done
-cp docs/screenshots/main.png _site/shots/og.png
+cp "$shots/main.png" _site/shots/og.png
 cp assets/logo.svg _site/logo.svg
 cp assets/logo-small.svg _site/favicon.svg
 cp assets/icons/rustcord-32.png _site/icon-32.png

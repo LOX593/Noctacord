@@ -15,28 +15,28 @@
 
 **Чат во время звонка** · Noctacord Graphite
 
-![Канал «общий» с иллюстрацией ночного города, реакциями и списком участников голосового канала](docs/screenshots/main.png)
+![Канал «общий» с иллюстрацией ночного города, реакциями и списком участников голосового канала](docs/screenshots/0.1.61/main.png)
 
 **Демонстрация экрана** · Участники и управление звонком остаются под видео
 
-![Трансляция Red Eclipse и пять участников в голосовом канале «На крыше»](docs/screenshots/stream.png)
+![Трансляция Red Eclipse и пять участников в голосовом канале «На крыше»](docs/screenshots/0.1.61/stream.png)
 
 <table>
   <tr>
-    <td align="center" width="50%"><img src="docs/screenshots/call.png" alt="Пять участников в голосовом канале и кнопка просмотра трансляции"><br>Групповой звонок</td>
-    <td align="center" width="50%"><img src="docs/screenshots/dm.png" alt="Переписка с Соней и список диалогов"><br>Личные сообщения</td>
+    <td align="center" width="50%"><img src="docs/screenshots/0.1.61/call.png" alt="Пять участников в голосовом канале и кнопка просмотра трансляции"><br>Групповой звонок</td>
+    <td align="center" width="50%"><img src="docs/screenshots/0.1.61/dm.png" alt="Переписка с Соней и список диалогов"><br>Личные сообщения</td>
   </tr>
   <tr>
-    <td align="center" width="50%"><img src="docs/screenshots/profile.png" alt="Карточка пользователя с баннером, статусом и игровой активностью"><br>Профиль</td>
-    <td align="center" width="50%"><img src="docs/screenshots/viewer.png" alt="Иллюстрация ночного города в просмотрщике вложений"><br>Просмотр изображений</td>
+    <td align="center" width="50%"><img src="docs/screenshots/0.1.61/profile.png" alt="Карточка пользователя с баннером, статусом и игровой активностью"><br>Профиль</td>
+    <td align="center" width="50%"><img src="docs/screenshots/0.1.61/viewer.png" alt="Иллюстрация ночного города в просмотрщике вложений"><br>Просмотр изображений</td>
   </tr>
   <tr>
-    <td align="center" width="50%"><img src="docs/screenshots/settings.png" alt="Настройки внешнего вида с выбранной темой Noctacord Graphite"><br>Выбор темы</td>
-    <td align="center" width="50%"><img src="docs/screenshots/plugins.png" alt="Поиск и включение встроенных плагинов"><br>Плагины</td>
+    <td align="center" width="50%"><img src="docs/screenshots/0.1.61/settings.png" alt="Настройки внешнего вида с выбранной темой Noctacord Graphite"><br>Выбор темы</td>
+    <td align="center" width="50%"><img src="docs/screenshots/0.1.61/plugins.png" alt="Поиск и включение встроенных плагинов"><br>Плагины</td>
   </tr>
   <tr>
-    <td align="center" width="50%"><img src="docs/screenshots/login.png" alt="Форма входа и ночной город с котом в наушниках"><br>Вход в Noctacord</td>
-    <td align="center" width="50%"><img src="docs/screenshots/light.png" alt="Общий чат в светлом оформлении Lilac"><br>Светлая тема Lilac</td>
+    <td align="center" width="50%"><img src="docs/screenshots/0.1.61/login.png" alt="Форма входа и ночной город с котом в наушниках"><br>Вход в Noctacord</td>
+    <td align="center" width="50%"><img src="docs/screenshots/0.1.61/light.png" alt="Общий чат в светлом оформлении Lilac"><br>Светлая тема Lilac</td>
   </tr>
 </table>
 

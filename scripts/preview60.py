@@ -214,7 +214,8 @@ def main():
         parser.error("Expected the client executable, not an installer")
     folder = OUTPUT / "before" if args.before else OUTPUT
     if args.gallery:
-        folder = ROOT / "docs/screenshots"
+        # Each release uses a distinct path so cached GitHub previews cannot show an older UI.
+        folder = ROOT / "docs/screenshots/0.1.61"
     folder.mkdir(exist_ok=True, parents=True)
     with tempfile.TemporaryDirectory(prefix="nocta-preview-") as tmp:
         exe = Path(tmp) / "rustcord.exe"
