@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Writes the self-updater's feed, latest.json, for the release files in DIR
-(docs/UPDATER_DESIGN.md §3 and §14). Signing is CI's job (openssl, release.yml).
+(docs/UPDATER_DESIGN.md §3 and §14). For signed Windows releases use prepare-update.mjs.
 
     python3 scripts/make-update-manifest.py DIR [--version X.Y.Z] [--base-url URL] [--require-all] [--out FILE]
     python3 scripts/make-update-manifest.py --self-test
@@ -111,7 +111,7 @@ def main(argv):
     if not a.dir:
         raise Error("usage: make-update-manifest.py DIR [--version X.Y.Z] [--base-url URL] [--require-all] [--out FILE]")
     version = a.version or cargo_version()
-    base_url = a.base_url or f"https://gothcity.fun/updates/{version}/"
+    base_url = a.base_url or f"https://github.com/LOX593/Noctacord/releases/download/v{version}/"
     data = encode(manifest(a.dir, version, base_url, a.require_all))
     try:
         with open(a.out or os.path.join(a.dir, "latest.json"), "wb") as f:
@@ -134,7 +134,7 @@ def self_test():
             content[key] = bytes([i]) * (i + 1) * 1000
             with open(os.path.join(d, template.format(v="1.2.3")), "wb") as f:
                 f.write(content[key])
-        base = "https://gothcity.fun/updates/1.2.3/"
+        base = "https://github.com/LOX593/Noctacord/releases/download/v1.2.3/"
         m = manifest(d, "1.2.3", base, True)
         assert m["schema"] == 1 and m["version"] == "1.2.3"
         assert sorted(m["platforms"]) == sorted(FILES)
@@ -142,7 +142,7 @@ def self_test():
             assert entry["sha256"] == hashlib.sha256(content[key]).hexdigest()
             assert entry["size"] == len(content[key])
             assert entry["url"] == base + FILES[key].format(v="1.2.3")
-        assert m["platforms"]["windows-x86_64"]["url"].endswith("/1.2.3/Noctacord-Setup-1.2.3.exe")
+        assert m["platforms"]["windows-x86_64"]["url"].endswith("/v1.2.3/Noctacord-Setup-1.2.3.exe")
 
         # The file the signature covers: sorted keys, two-space indent, LF, one trailing newline.
         out = os.path.join(d, "feed.json")

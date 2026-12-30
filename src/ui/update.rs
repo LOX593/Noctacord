@@ -137,7 +137,7 @@ pub(super) fn auto_meta(up: &Status) -> &'static str {
         // macOS never installs from the menu bar: the relaunch could ask for keychain access
         // with no window in sight (design review item 6).
         Kind::Auto if cfg!(target_os = "macos") => crate::i18n::tr("Noctacord downloads new versions in the background and installs them when it starts, never during a call."),
-        Kind::Auto => crate::i18n::tr("Noctacord downloads new versions in the background and installs them when it starts or while it waits in the tray, never during a call."),
+        Kind::Auto => crate::i18n::tr("Noctacord downloads new versions from GitHub in the background and installs them at startup or while idle in the tray, never during a call."),
     }
 }
 
@@ -151,7 +151,7 @@ pub(super) fn settings_meta(up: &Status) -> Option<String> {
         return Some(crate::i18n::format!("Version {version} is available. {note}", "Доступна версия {version}. {note}"));
     }
     Some(match &up.phase {
-        Phase::Idle => crate::i18n::tr("Noctacord checks for updates every 6 hours.").into(),
+        Phase::Idle => crate::i18n::tr("Noctacord checks GitHub Releases every 6 hours.").into(),
         Phase::Checking => crate::i18n::tr("Checking for updates").into(),
         Phase::UpToDate => crate::i18n::tr("Noctacord is up to date.").into(),
         Phase::Available { version } if up.kind == Kind::NoticeOnly => crate::i18n::format!("Version {version} is on the releases page.", "Версия {version} находится на странице релизов."),
@@ -434,7 +434,7 @@ mod tests {
     fn settings_meta_per_phase() {
         let meta = |p: Phase, k| settings_meta(&st(p, k));
         let s = |t: &str| Some(t.to_owned());
-        assert_eq!(meta(Phase::Idle, Kind::Auto), s("Noctacord checks for updates every 6 hours."));
+        assert_eq!(meta(Phase::Idle, Kind::Auto), s("Noctacord checks GitHub Releases every 6 hours."));
         assert_eq!(meta(Phase::Checking, Kind::Auto), s("Checking for updates"));
         assert_eq!(meta(Phase::UpToDate, Kind::Auto), s("Noctacord is up to date."));
         assert_eq!(meta(Phase::Available { version: v() }, Kind::Auto), s("Version 0.1.1 is available."));

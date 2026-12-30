@@ -9,14 +9,13 @@ use std::io::Write;
 use std::path::PathBuf;
 use std::time::{Duration, Instant};
 
-pub const RELEASES: &str = "https://gothcity.fun/";
-const FEED: &str = "https://gothcity.fun/updates/latest.json";
-const KEY: &str = include_str!("../../assets/update-signing.pub");
+pub const RELEASES: &str = "https://github.com/LOX593/Noctacord/releases";
+const KEY: &str = include_str!("../../assets/github-update-signing.pub");
 const MAX_FEED: usize = 64 * 1024;
 const MAX_SIG: usize = 512;
 /// The largest package the app accepts (also the manifest's `size` limit).
 pub const MAX_SIZE: u64 = 200 * 1024 * 1024;
-const USER_AGENT: &str = concat!("Noctacord/", env!("CARGO_PKG_VERSION"), " (+https://gothcity.fun/)");
+const USER_AGENT: &str = concat!("Noctacord/", env!("CARGO_PKG_VERSION"), " (+https://github.com/LOX593/Noctacord)");
 
 /// A platform key of the manifest and its package (§2; frozen names).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -67,8 +66,8 @@ pub struct Source {
 }
 
 impl Source {
-    pub fn website() -> Option<Self> {
-        Some(Self { feed: Url::parse(FEED).ok()?, key: decode_key(KEY)?, test: false })
+    pub fn github() -> Option<Self> {
+        Some(Self { feed: Url::parse(&format!("{RELEASES}/latest/download/latest.json")).ok()?, key: decode_key(KEY)?, test: false })
     }
 
     /// A Test-mode source: `feed` must be a loopback URL (`loopback_url`).
@@ -87,7 +86,7 @@ impl Source {
             let s = self.feed.as_str();
             s[..=s.rfind('/').unwrap_or(s.len() - 1)].to_owned()
         } else {
-            format!("{RELEASES}updates/{v}/")
+            format!("{RELEASES}/download/v{v}/")
         }
     }
 }
@@ -126,9 +125,23 @@ fn is_loopback(url: &Url) -> bool {
     matches!(url.host_str(), Some("127.0.0.1" | "[::1]" | "localhost"))
 }
 
-/// A redirect hop may go to any https URL; Test mode also to plain http on a loopback host.
+/// GitHub resolves "latest" to a tagged release, then redirects to its asset CDN.
+/// Keep the test feed on loopback even if it sends a redirect.
 fn hop_ok(url: &Url, test: bool) -> bool {
-    url.scheme() == "https" || (test && url.scheme() == "http" && url.username().is_empty() && is_loopback(url))
+    if !url.username().is_empty() || url.password().is_some() {
+        return false;
+    }
+    if test {
+        return matches!(url.scheme(), "http" | "https") && is_loopback(url);
+    }
+    if url.scheme() != "https" || url.port().is_some() {
+        return false;
+    }
+    match url.host_str() {
+        Some("github.com") => url.as_str().strip_prefix(RELEASES).is_some_and(|path| path.starts_with("/download/")),
+        Some("release-assets.githubusercontent.com" | "objects.githubusercontent.com" | "github-releases.githubusercontent.com") => true,
+        _ => false,
+    }
 }
 
 pub fn hex(bytes: &[u8]) -> String {
@@ -208,7 +221,7 @@ pub fn parse(json: &[u8], key: Option<Key>, src: &Source) -> Result<Offer, Strin
 pub enum CheckError {
     /// Transport error, 5xx, an oversized answer: retry soon.
     Network(String),
-    /// 4xx (no release published yet): retry in 6 h.
+    /// Missing release asset (404): retry in 6 h.
     NoFeed(u16),
     Signature,
     Invalid(String),
@@ -224,7 +237,7 @@ fn client(src: &Source) -> reqwest::Result<reqwest::Client> {
         } else if hop_ok(a.url(), test) {
             a.follow()
         } else {
-            a.error("redirect to a non-https URL")
+            a.error("unexpected update redirect")
         }
     });
     let mut b = reqwest::Client::builder()
@@ -259,7 +272,7 @@ pub async fn check(src: &Source, key: Option<Key>) -> Result<Offer, CheckError> 
 async fn get_capped(client: &reqwest::Client, url: &str, cap: usize) -> Result<Vec<u8>, CheckError> {
     let mut resp = client.get(url).timeout(Duration::from_secs(30)).send().await.map_err(net)?;
     let status = resp.status();
-    if status.is_client_error() {
+    if status == reqwest::StatusCode::NOT_FOUND {
         return Err(CheckError::NoFeed(status.as_u16()));
     }
     if status != reqwest::StatusCode::OK {
@@ -397,22 +410,22 @@ mod tests {
     "linux-x86_64": {
       "sha256": "9f2c4e1a7b3d5c6e8f0a1b2c3d4e5f60718293a4b5c6d7e8f9a0b1c2d3e4f5a6",
       "size": 16003285,
-      "url": "https://gothcity.fun/updates/0.1.0/rustcord-0.1.0-linux-x86_64.tar.gz"
+      "url": "https://github.com/LOX593/Noctacord/releases/download/v0.1.0/rustcord-0.1.0-linux-x86_64.tar.gz"
     },
     "linux-x86_64-deb": {
       "sha256": "0a1b2c3d4e5f60718293a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5",
       "size": 11452804,
-      "url": "https://gothcity.fun/updates/0.1.0/rustcord_0.1.0_amd64.deb"
+      "url": "https://github.com/LOX593/Noctacord/releases/download/v0.1.0/rustcord_0.1.0_amd64.deb"
     },
     "macos-universal": {
       "sha256": "c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00c0ffee00",
       "size": 31457280,
-      "url": "https://gothcity.fun/updates/0.1.0/Rustcord-0.1.0-macos-universal.app.tar.gz"
+      "url": "https://github.com/LOX593/Noctacord/releases/download/v0.1.0/Rustcord-0.1.0-macos-universal.app.tar.gz"
     },
     "windows-x86_64": {
       "sha256": "5d41402abc4b2a76b9719d911017c5925d41402abc4b2a76b9719d911017c592",
       "size": 24187210,
-      "url": "https://gothcity.fun/updates/0.1.0/Noctacord-Setup-0.1.0.exe"
+      "url": "https://github.com/LOX593/Noctacord/releases/download/v0.1.0/Noctacord-Setup-0.1.0.exe"
     }
   },
   "schema": 1,
@@ -420,30 +433,48 @@ mod tests {
 }
 "#;
     /// A throwaway key (openssl genpkey -algorithm ed25519; the private half was deleted) and
-    /// its signature over MANIFEST (openssl pkeyutl -sign -rawin, as release.yml signs).
+    /// its signature over the original, pre-migration website fixture.
     const TEST_KEY: &str = "+W7NAKK7OsAeoaUPtSDDJLVUpsjLfwk3q4cF7uwLNAs=";
     const TEST_SIG: &str = "ChnZHNBcE6iVkD3mBFQ4SpBbNRM6nxKLVlF2GoJ2j7PLgU91KyGLwW9d1GHc/nzi6AFO+JyYt0ysCv7mwIT+DQ==\n";
 
-    fn website() -> Source {
-        Source::website().unwrap()
+    fn github() -> Source {
+        Source::github().unwrap()
     }
 
     #[test]
     fn committed_key_is_a_valid_point() {
         // Trimmed like `decode_key`: a CRLF checkout must not fail the Windows CI tests.
         assert_eq!(decode_key(KEY).unwrap().len(), 32);
+        assert_ne!(KEY.trim(), include_str!("../../assets/update-signing.pub").trim());
         assert!(decode_key(KEY).is_some());
         assert_eq!(decode_key("AAAA"), None, "wrong length");
         assert_eq!(decode_key("not base64!"), None);
     }
 
+    /// Verify the exact signed files before publishing, without a network or an install.
     #[test]
-    fn production_uses_only_noctacord_website_packages() {
-        let source = Source::website().unwrap();
-        assert_eq!(source.feed.as_str(), "https://gothcity.fun/updates/latest.json");
+    #[ignore = "requires the locally built, signed Windows release"]
+    fn prepared_github_release() {
+        let version = Version::parse(env!("CARGO_PKG_VERSION")).unwrap();
+        let dist = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("dist");
+        let dir = dist.join(format!("github-{version}"));
+        let json = std::fs::read(dir.join("latest.json")).unwrap();
+        let sig = std::fs::read(dir.join("latest.json.sig")).unwrap();
+        let src = github();
+        assert!(verify(&src.key, &json, &sig));
+        let offer = parse(&json, Some(Key::Windows), &src).unwrap();
+        assert_eq!(offer.version, version);
+        let pkg = offer.package.unwrap();
+        assert!(file_matches(&dist.join(Key::Windows.file(&version)), pkg.size, &pkg.sha256));
+    }
+
+    #[test]
+    fn production_uses_only_noctacord_github_packages() {
+        let source = Source::github().unwrap();
+        assert_eq!(source.feed.as_str(), "https://github.com/LOX593/Noctacord/releases/latest/download/latest.json");
         assert!(!source.test);
-        assert_eq!(source.sig_url(), "https://gothcity.fun/updates/latest.json.sig");
-        let upstream = MANIFEST.replace("https://gothcity.fun/updates/0.1.0/", "https://github.com/r0sc/Rustcord/releases/download/v0.1.0/");
+        assert_eq!(source.sig_url(), "https://github.com/LOX593/Noctacord/releases/latest/download/latest.json.sig");
+        let upstream = MANIFEST.replace("https://github.com/LOX593/Noctacord/releases/download/v0.1.0/", "https://github.com/r0sc/Rustcord/releases/download/v0.1.0/");
         assert!(parse(upstream.as_bytes(), Some(Key::Windows), &source).is_err());
         assert_eq!(Key::Windows.file(&Version::new(0, 1, 47)), "Noctacord-Setup-0.1.47.exe");
     }
@@ -451,7 +482,10 @@ mod tests {
     #[test]
     fn signature_checks() {
         let key = decode_key(TEST_KEY).unwrap();
-        let json = MANIFEST.as_bytes();
+        // Even the old, correctly signed fixture must fail the new package URL policy.
+        let legacy = MANIFEST.replace("https://github.com/LOX593/Noctacord/releases/download/v0.1.0/", "https://gothcity.fun/updates/0.1.0/");
+        let json = legacy.as_bytes();
+        assert!(parse(json, Some(Key::Windows), &github()).is_err());
         assert!(verify(&key, json, TEST_SIG.as_bytes()));
         let mut flipped = json.to_vec();
         flipped[10] ^= 1;
@@ -468,20 +502,20 @@ mod tests {
 
     #[test]
     fn parses_the_design_fixture() {
-        let offer = parse(MANIFEST.as_bytes(), Some(Key::Windows), &website()).unwrap();
+        let offer = parse(MANIFEST.as_bytes(), Some(Key::Windows), &github()).unwrap();
         assert_eq!(offer.version, Version::new(0, 1, 0));
         let p = offer.package.unwrap();
-        assert_eq!(p.url, "https://gothcity.fun/updates/0.1.0/Noctacord-Setup-0.1.0.exe");
+        assert_eq!(p.url, "https://github.com/LOX593/Noctacord/releases/download/v0.1.0/Noctacord-Setup-0.1.0.exe");
         assert_eq!((hex(&p.sha256).as_str(), p.size), ("5d41402abc4b2a76b9719d911017c5925d41402abc4b2a76b9719d911017c592", 24187210));
         assert_eq!(offer.manifest, <[u8; 32]>::from(Sha256::digest(MANIFEST.as_bytes())));
         for (k, size) in [(Key::Linux, 16003285), (Key::LinuxDeb, 11452804), (Key::Macos, 31457280)] {
-            assert_eq!(parse(MANIFEST.as_bytes(), Some(k), &website()).unwrap().package.unwrap().size, size, "{k:?}");
+            assert_eq!(parse(MANIFEST.as_bytes(), Some(k), &github()).unwrap().package.unwrap().size, size, "{k:?}");
         }
         // No key for this copy: a notice only.
-        assert_eq!(parse(MANIFEST.as_bytes(), None, &website()).unwrap().package, None);
+        assert_eq!(parse(MANIFEST.as_bytes(), None, &github()).unwrap().package, None);
         // Unknown fields are ignored; a missing entry is a notice.
         let lean = r#"{"schema":1,"version":"1.2.3","platforms":{},"extra":true}"#;
-        assert_eq!(parse(lean.as_bytes(), Some(Key::Linux), &website()).unwrap().package, None);
+        assert_eq!(parse(lean.as_bytes(), Some(Key::Linux), &github()).unwrap().package, None);
     }
 
     #[test]
@@ -489,9 +523,9 @@ mod tests {
         let entry = |url: &str, sha: &str, size: &str| {
             format!(r#"{{"schema":1,"version":"0.2.0","platforms":{{"linux-x86_64":{{"url":"{url}","sha256":"{sha}","size":{size}}}}}}}"#)
         };
-        let good_url = "https://gothcity.fun/updates/0.2.0/rustcord-0.2.0-linux-x86_64.tar.gz";
+        let good_url = "https://github.com/LOX593/Noctacord/releases/download/v0.2.0/rustcord-0.2.0-linux-x86_64.tar.gz";
         let sha = "ab".repeat(32);
-        assert!(parse(entry(good_url, &sha, "5").as_bytes(), Some(Key::Linux), &website()).is_ok());
+        assert!(parse(entry(good_url, &sha, "5").as_bytes(), Some(Key::Linux), &github()).is_ok());
         let bad = [
             entry(good_url, &sha, "0"),
             entry(good_url, &sha, "209715201"),
@@ -499,7 +533,7 @@ mod tests {
             entry(good_url, &"AB".repeat(32), "5"),
             entry(good_url, &"ab".repeat(31), "5"),
             entry(good_url, &format!("{}zz", "ab".repeat(31)), "5"),
-            entry("https://gothcity.fun/updates/0.1.0/rustcord-0.2.0-linux-x86_64.tar.gz", &sha, "5"),
+            entry("https://github.com/LOX593/Noctacord/releases/download/v0.1.0/rustcord-0.2.0-linux-x86_64.tar.gz", &sha, "5"),
             entry("https://evil.example/rustcord-0.2.0-linux-x86_64.tar.gz", &sha, "5"),
             entry(&good_url.replace("https:", "http:"), &sha, "5"),
             entry(&good_url.replace("linux-x86_64", "linux-aarch64"), &sha, "5"),
@@ -512,7 +546,7 @@ mod tests {
             "{".to_owned(),
         ];
         for b in bad {
-            assert!(parse(b.as_bytes(), Some(Key::Linux), &website()).is_err(), "{b}");
+            assert!(parse(b.as_bytes(), Some(Key::Linux), &github()).is_err(), "{b}");
         }
     }
 
@@ -552,7 +586,14 @@ mod tests {
             assert!(loopback_url(bad).is_none(), "{bad}");
         }
         let u = |s: &str| Url::parse(s).unwrap();
+        assert!(hop_ok(&u("https://github.com/LOX593/Noctacord/releases/download/v0.1.62/latest.json"), false));
+        assert!(hop_ok(&u("https://release-assets.githubusercontent.com/github-production-release-asset/x?sig=test"), false));
         assert!(hop_ok(&u("https://objects.githubusercontent.com/x"), false));
+        assert!(!hop_ok(&u("https://github.com/other/repo/releases/download/v1/latest.json"), false));
+        assert!(!hop_ok(&u("https://release-assets.githubusercontent.com.example.org/x"), false));
+        assert!(!hop_ok(&u("https://user@objects.githubusercontent.com/x"), false));
+        assert!(!hop_ok(&u("https://gothcity.fun/updates/latest.json"), false));
+        assert!(!hop_ok(&u("https://release-assets.githubusercontent.com/x"), true));
         assert!(!hop_ok(&u("http://github.com/x"), false));
         assert!(!hop_ok(&u("http://127.0.0.1/x"), false), "plain http only in Test mode");
         assert!(hop_ok(&u("http://127.0.0.1/x"), true));
@@ -562,8 +603,8 @@ mod tests {
     #[test]
     fn expected_urls_per_key() {
         let v = Version::new(0, 1, 1);
-        let gh = website();
-        let base = "https://gothcity.fun/updates/0.1.1/";
+        let gh = github();
+        let base = "https://github.com/LOX593/Noctacord/releases/download/v0.1.1/";
         assert_eq!(gh.asset_base(&v), base);
         let names: Vec<String> = [Key::Windows, Key::Linux, Key::LinuxDeb, Key::Macos].iter().map(|k| k.file(&v)).collect();
         assert_eq!(names, ["Noctacord-Setup-0.1.1.exe", "rustcord-0.1.1-linux-x86_64.tar.gz", "rustcord_0.1.1_amd64.deb", "Rustcord-0.1.1-macos-universal.app.tar.gz"]);

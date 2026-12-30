@@ -1,4 +1,4 @@
-# Builds dist\Noctacord-Setup-<version>.exe: the release app packed into the release installer
+# Builds dist\Noctacord-<version>.exe and an installer containing that exact release app
 # (src/bin/rustcord-setup, `--pack`). Own code only: no installer tools, no downloads.
 #   powershell -ExecutionPolicy Bypass -File scripts\build-installer.ps1
 $ErrorActionPreference = 'Stop'
@@ -43,9 +43,10 @@ try {
     New-Item -ItemType Directory -Force $dist | Out-Null
     $out = Join-Path $dist "Noctacord-Setup-$version.exe"
     # The release setup is a GUI program: wait for it explicitly.
-    $p = Start-Process $setup -ArgumentList '--pack', "`"$app`"", "`"$out`"" -Wait -PassThru -NoNewWindow
+    $p = Start-Process $setup -ArgumentList '--pack', "`"$app`"", "`"$out`"" -Wait -PassThru -WindowStyle Hidden
     if ($p.ExitCode) { throw "packing failed ($($p.ExitCode))" }
     Assert-NoctacordVersion $out $version
+    Copy-Item -LiteralPath $app -Destination (Join-Path $dist "Noctacord-$version.exe")
     $mb = [math]::Round((Get-Item $out).Length / 1MB, 1)
     Write-Host "Built $out ($mb MB)"
 }

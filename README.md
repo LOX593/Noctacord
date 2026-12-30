@@ -4,12 +4,14 @@
 
 ## Скачать для Windows x64
 
-В [релизе 0.1.61](https://github.com/LOX593/Noctacord/releases/tag/v0.1.61) доступны два варианта запуска.
+В [релизе 0.1.62](https://github.com/LOX593/Noctacord/releases/tag/v0.1.62) доступны два варианта запуска.
 
-- [Установщик](https://github.com/LOX593/Noctacord/releases/download/v0.1.61/Noctacord-Setup-0.1.61.exe) добавит приложение в меню «Пуск» и список установленных приложений Windows. Папку, ярлык на рабочем столе и автозапуск можно выбрать при установке.
-- [Клиент без установки](https://github.com/LOX593/Noctacord/releases/download/v0.1.61/Noctacord-0.1.61.exe) можно запустить сразу после скачивания.
+- [Установщик](https://github.com/LOX593/Noctacord/releases/download/v0.1.62/Noctacord-Setup-0.1.62.exe) добавит приложение в меню «Пуск» и список установленных приложений Windows. Папку, ярлык на рабочем столе и автозапуск можно выбрать при установке.
+- [Клиент без установки](https://github.com/LOX593/Noctacord/releases/download/v0.1.62/Noctacord-0.1.62.exe) можно запустить сразу после скачивания.
 
-Оба файла можно проверить по [контрольным суммам SHA-256](https://github.com/LOX593/Noctacord/releases/download/v0.1.61/SHA256SUMS.txt).
+Оба файла можно проверить по [контрольным суммам SHA-256](https://github.com/LOX593/Noctacord/releases/download/v0.1.62/SHA256SUMS.txt).
+
+**Переход с 0.1.61 и более ранних версий.** Один раз запустите установщик 0.1.62 поверх текущей установки. Следующие обновления установленный клиент получит с GitHub автоматически. В переносной версии можно открыть страницу нового релиза и скачать EXE вручную.
 
 ## Скриншоты
 
@@ -43,6 +45,8 @@
 <sub>Снимки сделаны в Noctacord 0.1.61 на тестовых данных. В окне трансляции показан статичный игровой кадр. <a href="#credits">Авторы изображений</a>.</sub>
 
 ## Что изменилось
+
+В 0.1.62 клиент проверяет обновления через [GitHub Releases](https://github.com/LOX593/Noctacord/releases/latest) при запуске и каждые 6 часов. Загрузка идёт в фоне. Если вы в звонке, установка откладывается. Проверить версию вручную можно в разделе «Настройки → Windows → Обновления». [Как выпускаются обновления](docs/UPDATES_0.1.62.md).
 
 В 0.1.61 исправлен выбор микрофона и наушников в меню звонка и на боковой панели. Во время демонстрации можно менять устройства без выхода из звонка. Первый Escape закрывает список устройств, второй — меню.
 
@@ -502,34 +506,25 @@ Applications to the Trash.
 
 ### Updates
 
-Установленные Windows-копии Noctacord начиная с 0.1.47 проверяют подписанный
-файл [latest.json](https://gothcity.fun/updates/latest.json) при запуске и каждые
-6 часов. Более новая версия скачивается в фоне, проверяется по подписи Ed25519,
-размеру и SHA-256 и устанавливается при запуске, по кнопке или после 10 минут
-в трее. Во время звонка установка откладывается. Аккаунт и настройки сохраняются.
-Настройки → Windows → Обновления позволяют проверить вручную и выключить автоустановку.
+С версии 0.1.62 Noctacord для Windows получает [latest.json](https://github.com/LOX593/Noctacord/releases/latest/download/latest.json) и его [подпись](https://github.com/LOX593/Noctacord/releases/latest/download/latest.json.sig) из последнего стабильного релиза GitHub. Вход в GitHub не нужен. Для обновлений используется отдельный HTTP-клиент без данных учётной записи Discord.
 
-В версиях до 0.1.47 проверка была отключена: на 0.1.47 нужно перейти вручную один
-раз. Portable-копии получают ссылку на сайт. [Выпуск обновлений и ограничения](docs/UPDATES_0.1.47.md).
+Автообновление по умолчанию включено для установленной версии. Новая версия скачивается в фоне. Клиент может установить её при запуске, по кнопке или через 10 минут в трее. Во время звонка установка откладывается. В разделе «Настройки → Windows → Обновления» можно отключить автоматическую установку или запустить проверку вручную.
 
-Сайт видит IP и User-Agent `Noctacord/<версия>`. Обновления не используют Discord-токен,
-куки или другие заголовки аккаунта.
+Версии до 0.1.62 требуют однократного ручного перехода. Переносная копия показывает ссылку на конкретный релиз GitHub. [Инструкция по выпуску Noctacord](docs/UPDATES_0.1.62.md).
 
 ### Verifying downloads
 
-Every release has `SHA256SUMS` with the SHA-256 of each file in it: compare with
-`Get-FileHash Rustcord-Setup-<version>.exe` (PowerShell), `sha256sum -c SHA256SUMS
---ignore-missing` (Linux) or `shasum -a 256 <file>` (macOS).
+Compare the Windows installer and standalone client with `SHA256SUMS.txt` from the same
+[Noctacord release](https://github.com/LOX593/Noctacord/releases/latest) using
+`Get-FileHash -Algorithm SHA256 .\Noctacord*.exe` in PowerShell.
 
-The update feed `latest.json` names the newest version and, per system, the package's URL,
-SHA-256 and size. It is signed with Ed25519 (`latest.json.sig`, base64); the public key is
-[`assets/update-signing.pub`](assets/update-signing.pub), built into the app. Rustcord checks
-the signature before it reads anything in the file, accepts only newer versions from this
-Noctacord website, and checks the size and SHA-256 before it uses a download. To
-check the signature yourself with OpenSSL 3 (bash):
+Noctacord verifies the Ed25519 signature of `latest.json` before parsing it, accepts the
+installer URL only under this repository's matching version tag and checks the size and
+SHA-256 of the installer. To verify the signature with OpenSSL 3, place the feed, its
+signature and [github-update-signing.pub](assets/github-update-signing.pub) in the same directory.
 
 ```bash
-{ printf '\x30\x2a\x30\x05\x06\x03\x2b\x65\x70\x03\x21\x00'; base64 -d update-signing.pub; } > pub.der
+{ printf '\x30\x2a\x30\x05\x06\x03\x2b\x65\x70\x03\x21\x00'; base64 -d github-update-signing.pub; } > pub.der
 base64 -d latest.json.sig > latest.json.sig.bin
 openssl pkeyutl -verify -pubin -keyform DER -inkey pub.der -rawin -in latest.json -sigfile latest.json.sig.bin
 ```
@@ -766,30 +761,15 @@ zlib-stream compression. REST requests follow the per-bucket and global rate lim
   advanced.
 - `docs/UPDATER_DESIGN.md`: the self-updater, with the feed, signature, install per system and
   test hooks.
-- `docs/RELEASING.md`: the update signing key, key rotation and repository hardening.
+- `docs/UPDATES_0.1.62.md`: signing and publishing Noctacord updates on GitHub.
 - `scripts/preview60.py` retakes the Noctacord gallery using a temporary offline profile on Windows.
   Run `python -I scripts/preview60.py --exe dist/Noctacord-0.1.61.exe --gallery` with the standalone client.
 
 ### Releasing
 
-1. Set `version` in `Cargo.toml` (plain `X.Y.Z`, higher than the last release), run
-   `cargo build` so `Cargo.lock` follows (CI builds with `--locked`), and commit both.
-   In the same commit, clear the `next` flags in `site/plugins.json` and the "Next release"
-   chips in `site/index.html`, and retake `docs/screenshots/` if the app changed.
-2. Tag it with the same version and push the commit and the tag:
-   `git tag v0.1.1 && git push origin main v0.1.1`.
-3. The release workflow builds the three systems and writes `latest.json` with
-   `scripts/make-update-manifest.py`. It signs the feed with the repository secret
-   `RUSTCORD_UPDATE_SIGNING_KEY` and verifies the signature against `assets/update-signing.pub`;
-   a missing or wrong key fails the run. Then it adds `SHA256SUMS` and creates a **draft**
-   release.
-4. Check the draft: the four packages from [Download](#download), the `.app.tar.gz`,
-   `latest.json` (its `version` and the four URLs point at this tag), `latest.json.sig` and
-   `SHA256SUMS`. Then publish it. Installed copies pick it up within 6 hours
-   (`releases/latest` ignores drafts and prereleases, so only a published release counts).
-
-Creating, rotating and replacing the signing key is described in
-[`docs/RELEASING.md`](docs/RELEASING.md).
+Follow [the Noctacord release instructions](docs/UPDATES_0.1.62.md). The Windows installer,
+standalone client, checksums, signed feed and detached signature belong to the same release.
+Sign locally and publish the complete draft as the latest stable version.
 
 ## Credits
 

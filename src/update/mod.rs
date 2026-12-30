@@ -136,7 +136,7 @@ pub fn start(rt: &tokio::runtime::Handle, ctx: &egui::Context, auto: bool) {
     };
     let src = match &test {
         Some(t) => feed::Source::test(t.feed.clone(), t.key),
-        None => feed::Source::website(),
+        None => feed::Source::github(),
     };
     let Some(src) = src else { return };
     let args: Vec<String> = std::env::args().skip(1).collect();
@@ -188,10 +188,10 @@ pub fn sync_ui(hidden: bool, busy: bool, interacted: bool) {
 /// The title-bar button (Available/Ready/Manual). NoticeOnly opens the release page.
 pub fn button_clicked() {
     let s = status();
-    if let (Phase::Available { .. }, Kind::NoticeOnly, true) = (&s.phase, s.kind, s.enabled) {
+    if let (Phase::Available { version }, Kind::NoticeOnly, true) = (&s.phase, s.kind, s.enabled) {
         // Built from the verified version, never from a URL in the manifest.
         if let Some(ctx) = CTX.get() {
-            ctx.open_url(egui::OpenUrl::new_tab(feed::RELEASES));
+            ctx.open_url(egui::OpenUrl::new_tab(format!("{}/tag/v{version}", feed::RELEASES)));
         }
         return;
     }

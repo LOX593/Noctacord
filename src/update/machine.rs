@@ -280,8 +280,6 @@ impl Engine {
                 let pending = matches!(self.status.phase, Phase::Available { .. } | Phase::Ready { .. } | Phase::Manual { .. });
                 if user && !pending {
                     let phase = match e {
-                        // Nothing published yet: nothing newer either.
-                        CheckError::NoFeed(_) => Phase::UpToDate,
                         CheckError::Signature => Phase::Failed { message: MSG_SIGNATURE.into() },
                         _ => Phase::Failed { message: MSG_CHECK.into() },
                     };
@@ -614,6 +612,36 @@ mod tests {
         assert!(s.staged.is_none());
     }
 
+    /// Live smoke test of a published release. Never run the installer or use the app profile.
+    #[tokio::test]
+    #[ignore = "downloads the latest public Windows installer from GitHub"]
+    async fn github_release_download() {
+        use crate::update::feed;
+        let src = feed::Source::github().unwrap();
+        let offer = feed::check(&src, Some(Key::Windows)).await.unwrap();
+        let version = offer.version.clone();
+        let (mut current, now) = engine(Kind::Auto);
+        current.running = version.clone();
+        assert!(current.checked(Ok(offer.clone()), now).is_empty());
+        assert_eq!(current.status.phase, Phase::UpToDate);
+
+        let (mut older, now) = engine(Kind::Auto);
+        older.ui.busy = true; // An active call must defer installation.
+        let actions = older.checked(Ok(offer), now);
+        let [Action::Download(update)] = actions.as_slice() else { panic!("expected auto-download") };
+        let pkg = update.package.as_ref().unwrap();
+        let dir = std::env::temp_dir().join(format!("noctacord-github-{}", std::process::id()));
+        std::fs::create_dir(&dir).unwrap();
+        let path = dir.join(Key::Windows.file(&version));
+        feed::download(&src, pkg, path.clone(), |_| {}).await.unwrap();
+        assert!(feed::file_matches(&path, pkg.size, &pkg.sha256));
+        assert_eq!(older.downloaded(Ok(()), now), [Action::Save, Action::Prune]);
+        assert_eq!(older.status.phase, ready(&version.to_string()));
+        println!("Verified GitHub v{version}, {} bytes, SHA-256 {}", pkg.size, feed::hex(&pkg.sha256));
+        std::fs::remove_file(path).unwrap();
+        std::fs::remove_dir(dir).unwrap();
+    }
+
     #[test]
     fn check_results() {
         let (mut e, now) = engine(Kind::Auto);
@@ -625,7 +653,7 @@ mod tests {
         assert!(e.checked(Ok(offer("0.1.0", true)), now).is_empty());
         assert_eq!(e.status.phase, Phase::UpToDate);
         assert_eq!(e.next_wake(now), Some(now + CHECK_EVERY));
-        // A failed silent check keeps the phase and retries in 15 min; 4xx in 6 h.
+        // A failed silent check keeps the phase and retries in 15 min; 404 in 6 h.
         e.tick(now + CHECK_EVERY);
         assert!(e.checked(Err(CheckError::Network("x".into())), now).is_empty());
         assert_eq!((e.status.phase.clone(), e.next_check), (Phase::UpToDate, now + RETRY_AFTER));
@@ -642,7 +670,7 @@ mod tests {
         assert_eq!(e.status.phase, Phase::Failed { message: MSG_CHECK.into() });
         e.check_now();
         e.checked(Err(CheckError::NoFeed(404)), now);
-        assert_eq!(e.status.phase, Phase::UpToDate);
+        assert_eq!(e.status.phase, Phase::Failed { message: MSG_CHECK.into() });
         // No package for this copy: a notice.
         e.check_now();
         assert!(e.checked(Ok(offer("0.1.1", false)), now).is_empty());

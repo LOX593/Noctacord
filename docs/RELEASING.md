@@ -1,4 +1,7 @@
-# Releasing: the update signing key
+# Rustcord upstream signing notes
+
+> Noctacord uses local signing on Windows. Follow [the Noctacord release guide](UPDATES_0.1.62.md).
+> The upstream CI instructions below apply only to the original Rustcord project.
 
 The release steps are in the README, under Development → Releasing. This file covers the
 Ed25519 key that signs the update feed (`latest.json.sig`).
