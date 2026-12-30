@@ -1,6 +1,7 @@
 """Offline Noctacord UI captures. Uses the screenshot fixtures credited in README.md.
 
 python -I scripts/preview60.py --exe path/to/rustcord.exe [--only chat,call,stream]
+python -I scripts/preview60.py --exe dist/Noctacord-0.1.61.exe --gallery
 All captures use temporary copies of both the binary and the demo home.
 """
 import argparse
@@ -19,6 +20,7 @@ OUTPUT = ROOT / "dist" / "preview60"
 README = runpy.run_path(str(ROOT / "scripts" / "readme-shots.py"))
 GENERAL, LOUNGE = README["GENERAL"], README["LOUNGE"]
 FRAME = Path(README["FRAME"])
+DISTRICT = ROOT / "assets/night/district.png"
 DM = "1565443437363200027"
 VOICE = f"voice:{LOUNGE},channel:{LOUNGE}"
 SHOTS = {
@@ -46,6 +48,18 @@ SHOTS = {
     "compact-stream": dict(open=VOICE, call=f"people,stream:{FRAME},focus", frames=65, size="800x580"),
     "editor": dict(open="settings:theme-editor"),
 }
+GALLERY = {
+    "main": dict(SHOTS["chat-voice"], size="1360x850", city=True),
+    "stream": dict(SHOTS["stream"], frames=14),
+    "login": SHOTS["login"],
+    "call": SHOTS["call"],
+    "dm": SHOTS["dm"],
+    "settings": SHOTS["settings"],
+    "profile": dict(SHOTS["profile"], city=True),
+    "plugins": dict(open="settings:plugins", plugins="PlatformIndicators,ImageZoom,CopyUserURLs"),
+    "light": dict(SHOTS["light"], city=True),
+    "viewer": dict(open="members", city=True, click="610x400"),
+}
 PEOPLE = {
     "rosc": ("Лёша", "lesha.m"),
     "alice": ("Соня", "sonya.film"),
@@ -62,7 +76,7 @@ CHAT = [
     ("Лёша", "В десять. Начнём с пары раундов на захват флага"),
     ("Соня", "а мост на той карте вообще можно перепрыгнуть?"),
     ("Макс", "Да, но только с разбега. Мира вчера так унесла флаг"),
-    ("Мира", "Вот тут я прыгнула с парапета прямо на мост"),
+    ("Мира", "Вот тут я прыгнула с парапета прямо на мост", FRAME),
     ("Лёша", "Так вот как ты меня обошла. Я до конца ждал у арки"),
     ("Соня", "Мир, покажешь ещё раз на стриме?"),
     ("Мира", "Да, заходите в канал «На крыше». Я уже в игре"),
@@ -76,13 +90,22 @@ DIRECT = [
     ("Лёша", "Тогда встречаемся в половине восьмого у кинотеатра"),
     ("Соня", "Отлично, я захвачу штатив"),
 ]
+CITY_CHAT = [
+    ("Соня", "Закиньте сюда варианты обложки для сервера"),
+    ("Макс", "Мне нравится та, где с крыши видно весь город"),
+    ("Лёша", "Мир, у тебя осталась версия с котом?"),
+    ("Мира", "Да, я ещё добавила ему наушники", DISTRICT),
+    ("Даня", "О, на наушниках наша луна!"),
+    ("Соня", "Берём. А можешь скинуть обои для рабочего стола?"),
+    ("Мира", "Сейчас закину в <#1565443437363200012>"),
+]
 
 
 def conversation(template, users, channel, lines):
     result = []
     # Use matching local times and snowflakes. No clock or account settings change.
     time = dt.datetime.now().astimezone().replace(hour=21, minute=42, second=0, microsecond=0)
-    for i, (name, content) in enumerate(lines):
+    for i, (name, content, *attachments) in enumerate(lines):
         time += dt.timedelta(seconds=(25, 47, 82, 34)[i % 4])
         ident = ((int(time.timestamp()) * 1000 - 1420070400000) << 22) + int(channel[-3:])
         msg = dict(template, id=str(ident), channel_id=channel, author=users[name],
@@ -90,12 +113,15 @@ def conversation(template, users, channel, lines):
                    reactions=[], attachments=[])
         if channel == DM:
             msg["guild_id"] = None
-        elif name == "Мира" and "парапета" in content:
+        elif attachments:
             url = README["SHARED_IMAGE"]
             # Empty proxy uses the original URL seeded in the offline fixture at every scale.
-            msg["attachments"] = [dict(id="1", filename="bridge.jpg", url=url, proxy_url="",
-                                       content_type="image/jpeg", width=960, height=600,
-                                       size=FRAME.stat().st_size, flags=0)]
+            image, = attachments
+            city = image == DISTRICT
+            msg["attachments"] = [dict(id="1", filename=image.name, url=url, proxy_url="",
+                                       content_type="image/png" if city else "image/jpeg",
+                                       width=960, height=720 if city else 600,
+                                       size=image.stat().st_size, flags=0)]
             msg["reactions"] = [dict(emoji=dict(name="🔥"), count=3, me=True)]
         result.append(msg)
     return [channel, result]
@@ -128,7 +154,9 @@ def prepare(home, options):
     for i, label in enumerate(("Аркада", "Кинозал")):
         channels.append(dict(channels[5], id=str(int(LOUNGE) + 100 + i), name=label, position=i+1))
     template = data["recent_messages"][0][1][-1]
-    general = conversation(template, users, GENERAL, CHAT)
+    if options.get("city"):
+        README["seed"](home / "cache/images", README["SHARED_IMAGE"], DISTRICT)
+    general = conversation(template, users, GENERAL, CITY_CHAT if options.get("city") else CHAT)
     direct = conversation(template, users, DM, DIRECT)
     data["recent_messages"] = [general, direct]
     channels[1]["last_message_id"] = general[1][-1]["id"]
@@ -152,6 +180,12 @@ def capture(exe, folder, name, options):
         env["RUSTCORD_LOGIN_TAB"] = options["login"]
     if "call" in options:
         env["RUSTCORD_CALL_DEMO"] = options["call"]
+    if "click" in options:
+        # Use the client's offline input hook to open the real chat attachment.
+        env.update(RUSTCORD_POINTER=options["click"], RUSTCORD_CLICK="left",
+                   RUSTCORD_POINTER_AT="15:4000x4000")
+    if "plugins" in options:
+        env["RUSTCORD_PLUGINS"] = options["plugins"]
     subprocess.run([exe], cwd=home, env=env, timeout=90, check=True)
     with out.open("rb") as file:
         header = file.read(24)
@@ -166,21 +200,27 @@ def capture(exe, folder, name, options):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--exe", required=True, type=Path)
-    parser.add_argument("--only", help="comma-separated names: " + ", ".join(SHOTS))
-    parser.add_argument("--before", action="store_true", help="write the baseline to a separate subfolder")
+    parser.add_argument("--only", help="comma-separated names: " + ", ".join(SHOTS)
+                        + ". With --gallery: " + ", ".join(GALLERY))
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--before", action="store_true", help="write the baseline to a separate subfolder")
+    mode.add_argument("--gallery", action="store_true", help="refresh the README screenshots in docs/screenshots")
     args = parser.parse_args()
-    names = args.only.split(",") if args.only else list(SHOTS)
-    if set(names) - SHOTS.keys():
+    shots = GALLERY if args.gallery else SHOTS
+    names = args.only.split(",") if args.only else list(shots)
+    if set(names) - shots.keys():
         parser.error("Unknown capture name")
     if "setup" in args.exe.name.lower():
         parser.error("Expected the client executable, not an installer")
     folder = OUTPUT / "before" if args.before else OUTPUT
+    if args.gallery:
+        folder = ROOT / "docs/screenshots"
     folder.mkdir(exist_ok=True, parents=True)
     with tempfile.TemporaryDirectory(prefix="nocta-preview-") as tmp:
         exe = Path(tmp) / "rustcord.exe"
         shutil.copyfile(args.exe, exe)
         for name in names:
-            capture(exe, folder, name, SHOTS[name])
+            capture(exe, folder, name, shots[name])
 
 
 if __name__ == "__main__":

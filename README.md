@@ -11,6 +11,37 @@
 
 Оба файла можно проверить по [контрольным суммам SHA-256](https://github.com/LOX593/Noctacord/releases/download/v0.1.61/SHA256SUMS.txt).
 
+## Скриншоты
+
+**Чат во время звонка** · Noctacord Graphite
+
+![Канал «общий» с иллюстрацией ночного города, реакциями и списком участников голосового канала](docs/screenshots/main.png)
+
+**Демонстрация экрана** · Участники и управление звонком остаются под видео
+
+![Трансляция Red Eclipse и пять участников в голосовом канале «На крыше»](docs/screenshots/stream.png)
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="docs/screenshots/call.png" alt="Пять участников в голосовом канале и кнопка просмотра трансляции"><br>Групповой звонок</td>
+    <td align="center" width="50%"><img src="docs/screenshots/dm.png" alt="Переписка с Соней и список диалогов"><br>Личные сообщения</td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="docs/screenshots/profile.png" alt="Карточка пользователя с баннером, статусом и игровой активностью"><br>Профиль</td>
+    <td align="center" width="50%"><img src="docs/screenshots/viewer.png" alt="Иллюстрация ночного города в просмотрщике вложений"><br>Просмотр изображений</td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="docs/screenshots/settings.png" alt="Настройки внешнего вида с выбранной темой Noctacord Graphite"><br>Выбор темы</td>
+    <td align="center" width="50%"><img src="docs/screenshots/plugins.png" alt="Поиск и включение встроенных плагинов"><br>Плагины</td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="docs/screenshots/login.png" alt="Форма входа и ночной город с котом в наушниках"><br>Вход в Noctacord</td>
+    <td align="center" width="50%"><img src="docs/screenshots/light.png" alt="Общий чат в светлом оформлении Lilac"><br>Светлая тема Lilac</td>
+  </tr>
+</table>
+
+<sub>Снимки сделаны в Noctacord 0.1.61 на тестовых данных. В окне трансляции показан статичный игровой кадр. <a href="#credits">Авторы изображений</a>.</sub>
+
 ## Что изменилось
 
 В 0.1.61 исправлен выбор микрофона и наушников в меню звонка и на боковой панели. Во время демонстрации можно менять устройства без выхода из звонка. Первый Escape закрывает список устройств, второй — меню.
@@ -180,37 +211,6 @@ and macOS builds have had the least testing. Please report bugs as a
 > keeps to Discord's rate limits, but the risk remains. By default your activity shows "Playing Rustcord", so friends and Discord can see that
 > you use a third-party client. Turn it off in Settings → Activity privacy. Rustcord is not
 > affiliated with Discord.
-
-<p align="center">
-  <img src="docs/screenshots/main.png" width="820" alt="Rustcord's main window in the Nightshade theme: the server bar, the Rust Workshop server's channels, the #general chat and the member list with rosc's custom status &quot;Rewriting it in Rust&quot;, a game and Spotify">
-</p>
-
-<p align="center">
-  <img src="docs/screenshots/stream.png" width="820" alt="A voice channel: Cara's live stream of Red Eclipse gameplay fills the stage, with Alice, Bob, Cara, dan_ops and rosc in the tiles below and rosc connected to Lounge in the voice panel">
-</p>
-
-<table>
-  <tr>
-    <td><img src="docs/screenshots/profile.png" alt="rosc's profile popout above the user panel, with a local-only banner, the custom status &quot;Rewriting it in Rust&quot;, a game activity and the status picker"></td>
-    <td><img src="docs/screenshots/plugins.png" alt="Settings → Plugins: the built-in Vencord-style plugins, 4 of 51 turned on"></td>
-  </tr>
-  <tr>
-    <td align="center">Profile popout with a local-only banner</td>
-    <td align="center">Built-in plugins in Settings → Plugins</td>
-  </tr>
-  <tr>
-    <td><img src="docs/screenshots/viewer.png" alt="The media viewer showing a Red Eclipse screenshot that rosc posted, with Save, Copy image and Copy link"></td>
-    <td><img src="docs/screenshots/light.png" alt="The same #general chat in the Lilac theme"></td>
-  </tr>
-  <tr>
-    <td align="center">Media viewer</td>
-    <td align="center">Lilac theme</td>
-  </tr>
-</table>
-
-<sub>Offline demo data, signed in as rosc. The other people, servers and messages are made up.
-Image credits are under <a href="#credits">Credits</a>, and <code>scripts/readme-shots.py</code>
-retakes the screenshots.</sub>
 
 ## Features
 
@@ -767,8 +767,8 @@ zlib-stream compression. REST requests follow the per-bucket and global rate lim
 - `docs/UPDATER_DESIGN.md`: the self-updater, with the feed, signature, install per system and
   test hooks.
 - `docs/RELEASING.md`: the update signing key, key rotation and repository hardening.
-- `scripts/readme-shots.py`: retakes the README screenshots from the offline fixture (Windows):
-  `python -I scripts/readme-shots.py --exe <rustcord.exe> [--avatar <picture>]`.
+- `scripts/preview60.py` retakes the Noctacord gallery using a temporary offline profile on Windows.
+  Run `python -I scripts/preview60.py --exe dist/Noctacord-0.1.61.exe --gallery` with the standalone client.
 
 ### Releasing
 
@@ -798,19 +798,20 @@ Creating, rotating and replacing the signing key is described in
 - The README screenshots use the files in `docs/screenshot-assets/` (read by
   `scripts/readme-shots.py`). These files keep their own licenses; the MIT license covers
   Rustcord itself.
-  - The live stream, the shared picture and the profile banner show one frame of
+  - The live stream and the profile banner show one frame of
     [Red Eclipse 1,5 Gameplay 1](https://commons.wikimedia.org/wiki/File:Red_Eclipse_1,5_Gameplay_1.webm)
     by Premitre, licensed [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), via
     Wikimedia Commons (a still frame, scaled).
-  - Avatars from Wikimedia Commons, cropped and scaled. Alice:
+  - Avatars from Wikimedia Commons, cropped and scaled. Соня:
     [Cat face in sunlight](https://commons.wikimedia.org/wiki/File:Cat_face_in_sunlight_%28Unsplash%29.jpg)
-    by Alicja Koczaska (CC0). Bob: [Crab Nebula](https://commons.wikimedia.org/wiki/File:Crab_Nebula.jpg)
-    by NASA, ESA, J. Hester and A. Loll (public domain). Cara:
+    by Alicja Koczaska (CC0). Макс: [Crab Nebula](https://commons.wikimedia.org/wiki/File:Crab_Nebula.jpg)
+    by NASA, ESA, J. Hester and A. Loll (public domain). Мира:
     [Neon streets](https://commons.wikimedia.org/wiki/File:Neon_streets_%28Unsplash%29.jpg) by
-    JINDONG H (CC0). dan_ops:
+    JINDONG H (CC0). Даня:
     [Portrait of a labrador retriever](https://commons.wikimedia.org/wiki/File:Portrait_of_a_labrador_retriever.jpg)
     by Dktue (CC0).
-  - The avatar of the account rosc is not part of the repository.
+  - Лёша uses the test landscape from `tests/fixtures/media/demo.png`. The chat attachment
+    and the sign-in screen use the project's own artwork in `assets/night/`.
 
 ## License
 

@@ -1,4 +1,7 @@
-"""Retakes the README screenshots (docs/screenshots/) from the offline test fixture, never a real account.
+"""Shared fixtures and the original English Rustcord screenshot routine.
+
+Use scripts/preview60.py --gallery for the Noctacord README. Running this legacy script
+directly replaces six files in docs/screenshots/ with English demo screens.
 
 On a scratch copy of tests/fixtures/home: the signed-in demo user is shown as "rosc" (with --avatar,
 wearing that picture, which is not stored in the repository), the other demo users get the freely
