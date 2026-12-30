@@ -1,0 +1,57 @@
+{
+  "application_id": null,
+  "author": {
+    "accent_color": null,
+    "avatar": "0475b9e371572541147b21c4dfc04c77",
+    "avatar_decoration_data": null,
+    "banner": null,
+    "banner_color": null,
+    "bot": true,
+    "clan": null,
+    "collectibles": null,
+    "discriminator": "5105",
+    "display_name_styles": null,
+    "flags": 589824,
+    "global_name": null,
+    "id": "1325579039888511056",
+    "primary_guild": null,
+    "public_flags": 589824,
+    "username": "Tickets v2"
+  },
+  "channel_id": "1578308183695302706",
+  "components": [
+    {
+      "components": [
+        {
+          "custom_id": "uIzZyVjDjhdFxVbhrerwRuXWwkeBcQ",
+          "emoji": {
+            "name": "📩"
+          },
+          "id": 2,
+          "label": "Открыть тикет",
+          "style": 1,
+          "type": 2
+        }
+      ],
+      "id": 1,
+      "type": 1
+    }
+  ],
+  "embeds": [
+    {
+      "color": 5793266,
+      "content_scan_version": 4,
+      "description": "Нужна помощь с установкой или обновлением, звуком, демонстрацией экрана, темами или плагинами? Нажми «Открыть тикет».\n\nВ закрытом канале укажи версию Noctacord и Windows, опиши проблему и шаги, чтобы её повторить. Не присылай пароли, токены и логи с личными данными.",
+      "footer": {
+        "icon_url": "https://tickets.bot/assets/img/logo.png",
+        "proxy_icon_url": "https://images-ext-1.discordapp.net/external/8MjyyuscKsVyuL1EfsDZtZd8r36jwYZjKpVb8s2tYws/https/tickets.bot/assets/img/logo.png",
+        "text": "Powered by tickets.bot"
+      },
+      "title": "Поддержка Noctacord",
+      "type": "rich"
+    }
+  ],
+  "flags": 0,
+  "guild_id": "1578307896972935319",
+  "id": "1578319569930428591"
+}

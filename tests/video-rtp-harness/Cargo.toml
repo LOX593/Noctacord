@@ -1,0 +1,24 @@
+[package]
+name = "noctacord-video-rtp-check"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+aes-gcm = "=0.10.3"
+chacha20poly1305 = "=0.10.1"
+getrandom = { version = "0.4", features = ["sys_rng"] }
+
+[lib]
+name = "nocta_rtp"
+path = "../../src/voice/video/rtp_h264.rs"
+
+[[test]]
+name = "receive"
+path = "receive.rs"
+
+[[test]]
+name = "packet"
+path = "packet.rs"

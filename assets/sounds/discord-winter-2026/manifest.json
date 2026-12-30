@@ -1,0 +1,136 @@
+{
+  "pack": "Discord Winter 2026",
+  "ringtone_artist": "Exyl Sounds",
+  "retrieved": "2026-12-18",
+  "client_bundle": "https://discord.com/assets/web.2855cc471b54d119.js",
+  "source": "https://discord.com/announcements/889960284020699156/1582082253951860746",
+  "conversion": "FFmpeg PCM16, original sample rate and channel count, no trimming or gain changes",
+  "files": [
+    {
+      "name": "winter_call_calling",
+      "url": "https://discord.com/assets/a07935fe464c324c.mp3",
+      "sha256": "7e02324b34f4e2c185dffa3fd948ea50d05da2775a796711fa26f3e0f2bda5d5",
+      "wav_sha256": "3397834af9fc98f661b1aa7080fb3c39db0681ba31d36d9e5b5b2b1bb90b39dc",
+      "duration": 5.22449,
+      "rate": 44100,
+      "channels": 2
+    },
+    {
+      "name": "winter_call_ringing",
+      "url": "https://discord.com/assets/a4e89378c6268428.mp3",
+      "sha256": "bae41db2a130b60fb2bb7ae787a57801783f56c91041e38b7728dc711415e0aa",
+      "wav_sha256": "6b5c241e3a1649d7bfa478f7e0572974fcc709040ea1379aa54a5bbbcbd48a50",
+      "duration": 21.36,
+      "rate": 48000,
+      "channels": 2
+    },
+    {
+      "name": "winter_deafen",
+      "url": "https://discord.com/assets/70fe5e248588bb13.mp3",
+      "sha256": "33ac4c4e0de1f5b7a10644aac17e316f65954342961e6c4b3d619f009f678aae",
+      "wav_sha256": "8e67ef290064981ced248bb5e01acc23464e95eb9c0dc2bae4f8c41ee355e93b",
+      "duration": 2.22041,
+      "rate": 44100,
+      "channels": 2
+    },
+    {
+      "name": "winter_disconnect",
+      "url": "https://discord.com/assets/600991ad4560f288.mp3",
+      "sha256": "18bacc1a4d4afe36619b8c8a404f5d99a251c95f83e32f4fb5c911e08dcb3b0c",
+      "wav_sha256": "84793ccd4733908287bad3e70c4cf76d4fae6aa2a7eddb4758353ec3017b6ed2",
+      "duration": 2.22041,
+      "rate": 44100,
+      "channels": 2
+    },
+    {
+      "name": "winter_mute",
+      "url": "https://discord.com/assets/81034fa14558e50f.mp3",
+      "sha256": "3eaaf7b99ebba933da0a3962665a96a966db8e100f3bddd5279968677553b673",
+      "wav_sha256": "663767431ac58824cffb6e903b66db81db5e9125bb48c7219933caa18d31f953",
+      "duration": 2.22041,
+      "rate": 44100,
+      "channels": 2
+    },
+    {
+      "name": "winter_undeafen",
+      "url": "https://discord.com/assets/5b518eba0a73ec4a.mp3",
+      "sha256": "ccbea4dc912978a4365407465755fe6d04ebca8a1d01b6c2cbe797cac270692a",
+      "wav_sha256": "a22a4a90230739a87bc2aaaa2bd903a6daee6971cfdd2e477a9e00c6fa2c1ef8",
+      "duration": 2.37714,
+      "rate": 44100,
+      "channels": 2
+    },
+    {
+      "name": "winter_unmute",
+      "url": "https://discord.com/assets/b2c49178b1a4e3d9.mp3",
+      "sha256": "4a0e191c21b45390446f1f24e1f2a33979e272f6aa293c0bd1890b6444262861",
+      "wav_sha256": "30071b93a082e91c19eb9a283d7361b8115a8cab22b3af39ee187fdbbbbe9b71",
+      "duration": 2.22041,
+      "rate": 44100,
+      "channels": 2
+    },
+    {
+      "name": "winter_user_join",
+      "url": "https://discord.com/assets/b766ee70384a56ce.mp3",
+      "sha256": "fa68d5418f58faf0ea142303ee7ec752e67c1596b0bfb188b97703e09af607e8",
+      "wav_sha256": "51a289b6c8db07263e68aa156d2e366031e8311c8d9d862d589654836719aaa7",
+      "duration": 2.22041,
+      "rate": 44100,
+      "channels": 2
+    },
+    {
+      "name": "winter_user_leave",
+      "url": "https://discord.com/assets/cf2c36fde50eb05d.mp3",
+      "sha256": "282ed9e5cc6414cefca93bbcbde421669dde9cf07b5d783044eb9de26ad8261d",
+      "wav_sha256": "c6d8d2ef75f77f4420bb54aa390effaafa4f226da674d0bbee4c51a8ed2a6d7a",
+      "duration": 2.22041,
+      "rate": 44100,
+      "channels": 2
+    },
+    {
+      "name": "message1",
+      "url": "https://discord.com/assets/3ed22d14f3c30bc4.mp3",
+      "sha256": "31ad0482eee7770597b8aa723a80fd041ade0b076679b12293664f1f1777211b",
+      "wav_sha256": "e96f5f9f00b2385b505406563dc0cbcf9ffee4da8a5b4c6430f9c51991be121a",
+      "duration": 0.36388,
+      "rate": 44100,
+      "channels": 2
+    },
+    {
+      "name": "ptt_start",
+      "url": "https://discord.com/assets/f5c8ec31889c5317.mp3",
+      "sha256": "9a06714cbc4fffe5c181be5499d08a3de31bcd21bfd0678c1a42764c0db4c99a",
+      "wav_sha256": "77a9bdccb8ad76e34af76ab320ae1162eebf027c0c4111d0870f10fd19b43705",
+      "duration": 0.07943,
+      "rate": 44100,
+      "channels": 2
+    },
+    {
+      "name": "ptt_stop",
+      "url": "https://discord.com/assets/34b5969be3a063ba.mp3",
+      "sha256": "e470a8a450681b6ef92251c974fc295b598445faf1749697765a9b293f50c0e7",
+      "wav_sha256": "0b90132a294fa1c206ee66bc190791ab2470326b9869829c8cad8419156787cc",
+      "duration": 0.10556,
+      "rate": 44100,
+      "channels": 2
+    },
+    {
+      "name": "stream_started",
+      "url": "https://discord.com/assets/abe52a3c92953edb.mp3",
+      "sha256": "b5cb29d5d5cc0e8e22fa014bac4a1c2d601f6890ae6db1c18d4b6310283a3271",
+      "wav_sha256": "6b83c0564e9f95cc50d7f023e184b497fe16c561de259413e6228af251384751",
+      "duration": 1.71429,
+      "rate": 44100,
+      "channels": 2
+    },
+    {
+      "name": "stream_ended",
+      "url": "https://discord.com/assets/cbff07b5a83e0321.mp3",
+      "sha256": "a724e183167405783122b997def6b3e6f53020957031224b27c434d6df8ef75f",
+      "wav_sha256": "1f9d49330a1fe4a7d7d431e9e760060303eafc1d3f93c45890b2debfb1d777f0",
+      "duration": 1.6,
+      "rate": 44100,
+      "channels": 2
+    }
+  ]
+}

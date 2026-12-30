@@ -1,0 +1,32 @@
+// Icon resource id 1: exe icon in Explorer, window and balloon icon; id 2: the flat mark in the
+// notification area (notify.rs, at the small-icon size).
+1 ICON "rustcord.ico"
+2 ICON "rustcord-tray.ico"
+3 RCDATA "../LICENSE"
+4 RCDATA "../licenses/nnnoiseless.txt"
+5 RCDATA "../licenses/deepfilternet.txt"
+
+#include "noctacord-version.h"
+1 VERSIONINFO
+FILEVERSION NOCTACORD_VERSION
+PRODUCTVERSION NOCTACORD_VERSION
+FILEOS 0x40004
+FILETYPE 1
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", "Noctacord\0"
+            VALUE "FileDescription", "Noctacord\0"
+            VALUE "FileVersion", NOCTACORD_VERSION_STR
+            VALUE "InternalName", "Noctacord\0"
+            VALUE "ProductName", "Noctacord\0"
+            VALUE "ProductVersion", NOCTACORD_VERSION_STR
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

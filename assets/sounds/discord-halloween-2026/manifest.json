@@ -1,0 +1,288 @@
+{
+  "pack": "Discord Halloween 2026",
+  "ringtone_artist": "The Living Tombstone",
+  "retrieved": "2026-12-01",
+  "client_bundle": "https://discord.com/assets/web.a68d734c7e97e002.js",
+  "source": "https://support.discord.com/hc/en-us/articles/27304636159895-Halloween-Event-2026-FAQ",
+  "conversion": "FFmpeg PCM signed 16-bit WAV, original sample rate and channel count, no trimming or gain changes",
+  "files": [
+    {
+      "name": "halloween_call_calling",
+      "url": "https://discord.com/assets/ef24e229a3413c8a.mp3",
+      "sha256": "8e1034cae9069ed6bfbeef79291af5c7e56f62853468411be203448a996fa14d",
+      "bytes": 176643,
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "sample_rate": "44100",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "4.414675"
+      },
+      "wav_sha256": "c95985443bd8e02623af3a58f92de451b7cb0a451ac79a3c19ed1ebea6516ad8",
+      "wav_bytes": 778830
+    },
+    {
+      "name": "halloween_call_ringing",
+      "url": "https://discord.com/assets/7a287e2f88531f25.mp3",
+      "sha256": "8c130bccbcf29095e1aae5aa054d62b8297aab341efd89c204a93802608e7d79",
+      "bytes": 142522,
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "sample_rate": "48000",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "5.088000"
+      },
+      "wav_sha256": "25af5c83ca80bb9c88b3f7e980149b68d704f3c02eba0fe5291b88f8daaae8d4",
+      "wav_bytes": 976974
+    },
+    {
+      "name": "halloween_deafen",
+      "url": "https://discord.com/assets/514663b657bc4c7d.mp3",
+      "sha256": "94c99546543fc02c6f50cf88f242b50a752ee409c19ef8a35bbec26bbcd701b0",
+      "bytes": 83647,
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "sample_rate": "44100",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "2.089775"
+      },
+      "wav_sha256": "81623b98b8aac2ff9383455916bc2d97c1c2b99a94f01474dbfd4ee0524c8731",
+      "wav_bytes": 368718
+    },
+    {
+      "name": "halloween_disconnect",
+      "url": "https://discord.com/assets/9b8ef0a59d731dd6.mp3",
+      "sha256": "0f07495ffcdfacbb4ba88d160697623bfeb51960f31d5d1b61ddb0af7155e4c6",
+      "bytes": 102456,
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "sample_rate": "44100",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "2.560000"
+      },
+      "wav_sha256": "aedc7f858fd9b42d79cd7785ab5bd39fdc3ef631a4b40b74d431fe2a5fa8a4ad",
+      "wav_bytes": 451662
+    },
+    {
+      "name": "halloween_message1",
+      "url": "https://discord.com/assets/c269de500ca3cb7b.mp3",
+      "sha256": "81886f9df5b1b0415fb28be2d280a463e57ebfdd685be5f67b03d0109285acfa",
+      "bytes": 41852,
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "sample_rate": "44100",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "1.044900"
+      },
+      "wav_sha256": "231c2da802bdfc49c0bdc5acb413d1eca82b5a131ddf48262a394775a9349e44",
+      "wav_bytes": 184398
+    },
+    {
+      "name": "halloween_mute",
+      "url": "https://discord.com/assets/d5e69d2c2aac0a27.mp3",
+      "sha256": "9210a7e3727ecddf442f79d9842e46691c97fdf34ccd4cc2753329f25c6441c3",
+      "bytes": 55435,
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "sample_rate": "44100",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "1.384475"
+      },
+      "wav_sha256": "9277ff08872ea4f67857ac242512a5d5b4e79feebf3e945cc461fde8a7d3c3f1",
+      "wav_bytes": 244302
+    },
+    {
+      "name": "halloween_undeafen",
+      "url": "https://discord.com/assets/4dfa756a71484219.mp3",
+      "sha256": "013c46343877ca972c74ee280100e460141411bb5ca95fe46adc53de55d0285f",
+      "bytes": 81558,
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "sample_rate": "44100",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "2.037550"
+      },
+      "wav_sha256": "0f18d0f9f114bdf136f869382193619dd606d810261ba28eed31805437adf701",
+      "wav_bytes": 359502
+    },
+    {
+      "name": "halloween_unmute",
+      "url": "https://discord.com/assets/6f0d538ed066a1a6.mp3",
+      "sha256": "0fe5134d1495f670ae351a06ec37662e66f7aaeb60a14f97b3ac524064906bac",
+      "bytes": 69019,
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "sample_rate": "44100",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "1.724075"
+      },
+      "wav_sha256": "967a63a1f23e2b475015423fd646eaa0ba41295f39857fd592865531a5f03ba6",
+      "wav_bytes": 304206
+    },
+    {
+      "name": "halloween_user_join",
+      "url": "https://discord.com/assets/00b48ea9fc787786.mp3",
+      "sha256": "b2e68b1642f04e2aab3dc6c81898bf7b30ddd0431e232f6cd423c309c6b6291f",
+      "bytes": 71109,
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "sample_rate": "44100",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "1.776325"
+      },
+      "wav_sha256": "2872394d2df6f2652c4ed25ff2ad7388a4f0c62094c9e7db87de87aa925f7fdc",
+      "wav_bytes": 313422
+    },
+    {
+      "name": "halloween_user_leave",
+      "url": "https://discord.com/assets/c9b6b9d1ef992f1b.mp3",
+      "sha256": "e1a26f210ec2f1b2bb9e7d61d99358debd5e1bc988122d8096b9ccdb194b6a42",
+      "bytes": 101411,
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "sample_rate": "44100",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "2.533875"
+      },
+      "wav_sha256": "d6249de3dad61f2b87bdb08bd207580d01f2fc7b7b956ecffd100432fbe37507",
+      "wav_bytes": 447054
+    },
+    {
+      "name": "ptt_start",
+      "url": "https://discord.com/assets/f5c8ec31889c5317.mp3",
+      "sha256": "9a06714cbc4fffe5c181be5499d08a3de31bcd21bfd0678c1a42764c0db4c99a",
+      "bytes": 1686,
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "sample_rate": "44100",
+          "channels": 2,
+          "side_data_list": [
+            {}
+          ]
+        }
+      ],
+      "format": {
+        "duration": "0.117100"
+      },
+      "wav_sha256": "85329267f679e7bd09d4c10daeb090226fcdf61426621de0adeafc3c1b184ba4",
+      "wav_bytes": 14090
+    },
+    {
+      "name": "ptt_stop",
+      "url": "https://discord.com/assets/34b5969be3a063ba.mp3",
+      "sha256": "e470a8a450681b6ef92251c974fc295b598445faf1749697765a9b293f50c0e7",
+      "bytes": 1633,
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "sample_rate": "44100",
+          "channels": 2,
+          "side_data_list": [
+            {}
+          ]
+        }
+      ],
+      "format": {
+        "duration": "0.147105"
+      },
+      "wav_sha256": "c835edc4aa87ed526d7ee34c5c3c6a8c0c1a099cdfc720b3ab3b6ad56be734d5",
+      "wav_bytes": 18698
+    },
+    {
+      "name": "stream_started",
+      "url": "https://discord.com/assets/abe52a3c92953edb.mp3",
+      "sha256": "b5cb29d5d5cc0e8e22fa014bac4a1c2d601f6890ae6db1c18d4b6310283a3271",
+      "bytes": 72832,
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "sample_rate": "44100",
+          "channels": 2,
+          "side_data_list": [
+            {}
+          ]
+        }
+      ],
+      "format": {
+        "duration": "1.714286"
+      },
+      "wav_sha256": "b803e95920ce0941654bbb004203a634df0b208c8832c91f4e3e13ecb31fc4e4",
+      "wav_bytes": 302478
+    },
+    {
+      "name": "stream_ended",
+      "url": "https://discord.com/assets/cbff07b5a83e0321.mp3",
+      "sha256": "a724e183167405783122b997def6b3e6f53020957031224b27c434d6df8ef75f",
+      "bytes": 67539,
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "sample_rate": "44100",
+          "channels": 2,
+          "side_data_list": [
+            {}
+          ]
+        }
+      ],
+      "format": {
+        "duration": "1.600000"
+      },
+      "wav_sha256": "1a814adad338ec8ce36636d09f92de960e61423ea64b835029078d352c4b740e",
+      "wav_bytes": 282318
+    }
+  ]
+}

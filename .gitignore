@@ -1,0 +1,25 @@
+# Rust build output, including the test harnesses
+target/
+# installers (scripts/build-installer.ps1)
+/dist/
+# leftovers from replacing a running exe on Windows
+*.old
+*.tmp
+# website build output (scripts/build-site.sh)
+/_site/
+# Local workspace data and independently managed sites
+/.openai/
+/sites/
+__pycache__/
+*.pyc
+# Local credentials and private signing material (the public key is tracked)
+.env
+.env.*
+!.env.example
+*.dpapi
+*.pem
+*.key
+*.pfx
+*.p12
+/.cargo/credentials
+/.cargo/credentials.toml
